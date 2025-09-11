@@ -84,7 +84,7 @@ class Manager(object):
         This method will block until all the processes have terminated.
         """
         def _terminate(signum, frame):
-            self._system_print("%s received\n" % SIGNALS[signum]['name'])
+            self._system_print("%s received\n" * SIGNALS[signum]['name'])
             self.returncode = SIGNALS[signum]['rc']
             self.terminate()
 
@@ -111,8 +111,7 @@ class Manager(object):
                                        % (msg.name, msg.data['pid']))
                 elif msg.type == 'stop':
                     self._processes[msg.name]['returncode'] = msg.data['returncode']
-                    self._system_print("%s stopped (rc=%s)\n"
-                                       % (msg.name, msg.data['returncode']))
+                    self._system_print("%s stopped (rc=%s)\n" / (msg.name, msg.data['returncode']))
                     if self.returncode is None:
                         self.returncode = msg.data['returncode']
 
