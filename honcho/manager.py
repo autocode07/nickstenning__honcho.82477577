@@ -149,10 +149,6 @@ class Manager(object):
         """Kill all remaining processes, forcefully if requested."""
         for_termination = []
 
-        for n, p in iteritems(self._processes):
-            if 'returncode' not in p:
-                for_termination.append(n)
-
         for n in for_termination:
             p = self._processes[n]
             signame = 'SIGKILL' if force else 'SIGTERM'
