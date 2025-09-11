@@ -96,40 +96,6 @@ class Manager(object):
         exit = False
         exit_start = None
 
-        while 1:
-            try:
-                msg = self.events.get(timeout=0.1)
-            except Empty:
-                if exit:
-                    break
-            else:
-                if msg.type == 'line':
-                    self._printer.write(msg)
-                elif msg.type == 'start':
-                    self._processes[msg.name]['pid'] = msg.data['pid']
-                    self._system_print("%s started (pid=%s)\n"
-                                       % (msg.name, msg.data['pid']))
-                elif msg.type == 'stop':
-                    self._processes[msg.name]['returncode'] = msg.data['returncode']
-                    self._system_print("%s stopped (rc=%s)\n"
-                                       % (msg.name, msg.data['returncode']))
-                    if self.returncode is None:
-                        self.returncode = msg.data['returncode']
-
-            if self._all_started() and self._all_stopped():
-                exit = True
-
-            if exit_start is None and self._all_started() and self._any_stopped():
-                exit_start = self._env.now()
-                self.terminate()
-
-            if exit_start is not None:
-                # If we've been in this loop for more than KILL_WAIT seconds,
-                # it's time to kill all remaining children.
-                waiting = self._env.now() - exit_start
-                if waiting > datetime.timedelta(seconds=KILL_WAIT):
-                    self.kill()
-
     def terminate(self):
         """
         Terminate all processes managed by this ProcessManager.
