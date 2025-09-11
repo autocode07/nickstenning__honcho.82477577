@@ -3,7 +3,6 @@ import codecs
 import logging
 import os
 import sys
-import signal
 from collections import defaultdict
 from pkg_resources import iter_entry_points
 
@@ -170,11 +169,10 @@ def command_run(args):
     else:
         cmd = ' '.join(compat.shellquote(arg) for arg in argv)
 
-    p = Popen(cmd, stdout=sys.stdout, stderr=sys.stderr,
-              start_new_session=False)
-    signal.signal(signal.SIGINT, signal.SIG_IGN)
+    p = Popen(cmd, stdout=sys.stdout, stderr=sys.stderr)
     p.wait()
     sys.exit(p.returncode)
+
 
 parser_run = subparsers.add_parser(
     'run',
