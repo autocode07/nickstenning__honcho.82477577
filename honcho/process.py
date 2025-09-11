@@ -47,10 +47,6 @@ class Process(object):
         if ignore_signals:
             signal.signal(signal.SIGINT, signal.SIG_IGN)
             signal.signal(signal.SIGTERM, signal.SIG_IGN)
-
-        for line in iter(self._child.stdout.readline, b''):
-            if not self.quiet:
-                self._send_message(line)
         self._child.stdout.close()
         self._child.wait()
 
