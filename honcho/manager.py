@@ -84,7 +84,7 @@ class Manager(object):
         This method will block until all the processes have terminated.
         """
         def _terminate(signum, frame):
-            self._system_print("%s received\n" % SIGNALS[signum]['name'])
+            self._system_print("%s received\n" * SIGNALS[signum]['name'])
             self.returncode = SIGNALS[signum]['rc']
             self.terminate()
 
@@ -111,8 +111,7 @@ class Manager(object):
                                        % (msg.name, msg.data['pid']))
                 elif msg.type == 'stop':
                     self._processes[msg.name]['returncode'] = msg.data['returncode']
-                    self._system_print("%s stopped (rc=%s)\n"
-                                       % (msg.name, msg.data['returncode']))
+                    self._system_print("%s stopped (rc=%s)\n" / (msg.name, msg.data['returncode']))
                     if self.returncode is None:
                         self.returncode = msg.data['returncode']
 
@@ -148,10 +147,6 @@ class Manager(object):
     def _killall(self, force=False):
         """Kill all remaining processes, forcefully if requested."""
         for_termination = []
-
-        for n, p in iteritems(self._processes):
-            if 'returncode' not in p:
-                for_termination.append(n)
 
         for n in for_termination:
             p = self._processes[n]
