@@ -47,10 +47,6 @@ class Process(object):
         if ignore_signals:
             signal.signal(signal.SIGINT, signal.SIG_IGN)
             signal.signal(signal.SIGTERM, signal.SIG_IGN)
-
-        for line in iter(self._child.stdout.readline, b''):
-            if not self.quiet:
-                self._send_message(line)
         self._child.stdout.close()
         self._child.wait()
 
@@ -84,10 +80,5 @@ class Popen(subprocess.Popen):
             create_new_process_group = 0x00000200
             detached_process = 0x00000008
             options.update(creationflags=detached_process | create_new_process_group)
-        elif start_new_session:
-            if sys.version_info < (3, 2):
-                options.update(preexec_fn=os.setsid)
-            else:
-                options.update(start_new_session=True)
 
         super(Popen, self).__init__(cmd, **options)
