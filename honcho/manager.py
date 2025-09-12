@@ -24,7 +24,7 @@ SIGNALS = {
 SYSTEM_PRINTER_NAME = 'system'
 
 
-class Manager(object):
+class Manager():
     """
     Manager is responsible for running multiple external processes in parallel
     managing the events that result (starting, stopping, printing). By default
@@ -149,10 +149,6 @@ class Manager(object):
         """Kill all remaining processes, forcefully if requested."""
         for_termination = []
 
-        for n, p in iteritems(self._processes):
-            if 'returncode' not in p:
-                for_termination.append(n)
-
         for n in for_termination:
             p = self._processes[n]
             signame = 'SIGKILL' if force else 'SIGTERM'
@@ -162,13 +158,6 @@ class Manager(object):
                 self._env.kill(p['pid'])
             else:
                 self._env.terminate(p['pid'])
-
-    def _start(self):
-        for name, p in self._processes.items():
-            p['process'] = multiprocessing.Process(name=name,
-                                                   target=p['obj'].run,
-                                                   args=(self.events, True))
-            p['process'].start()
 
     def _all_started(self):
         return all(p.get('pid') is not None for _, p in iteritems(self._processes))
