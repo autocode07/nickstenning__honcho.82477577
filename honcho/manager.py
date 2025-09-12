@@ -24,7 +24,7 @@ SIGNALS = {
 SYSTEM_PRINTER_NAME = 'system'
 
 
-class Manager(object):
+class Manager():
     """
     Manager is responsible for running multiple external processes in parallel
     managing the events that result (starting, stopping, printing). By default
@@ -162,13 +162,6 @@ class Manager(object):
                 self._env.kill(p['pid'])
             else:
                 self._env.terminate(p['pid'])
-
-    def _start(self):
-        for name, p in self._processes.items():
-            p['process'] = multiprocessing.Process(name=name,
-                                                   target=p['obj'].run,
-                                                   args=(self.events, True))
-            p['process'].start()
 
     def _all_started(self):
         return all(p.get('pid') is not None for _, p in iteritems(self._processes))
