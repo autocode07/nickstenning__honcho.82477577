@@ -24,7 +24,7 @@ SIGNALS = {
 SYSTEM_PRINTER_NAME = 'system'
 
 
-class Manager(object):
+class Manager():
     """
     Manager is responsible for running multiple external processes in parallel
     managing the events that result (starting, stopping, printing). By default
